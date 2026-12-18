@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ai-jarvis-web
+    runtime: python
+    plan: free
+    buildCommand: "python -m zipfile -e jarvis_bundle.zip ."
+    startCommand: "python -m zipfile -e jarvis_bundle.zip . && python web_app/server.py"
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: GEMINI_API_KEY
+        sync: false
